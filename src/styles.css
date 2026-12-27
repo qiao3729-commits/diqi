@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans SC", "PingFang SC", "Noto Sans CJK SC", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "Noto Serif CJK SC", ui-serif, serif;
+
+  --color-paper: #f3eee6;
+  --color-paper-2: #e8e1d4;
+  --color-card: #fbf8f3;
+  --color-ink: #1c1915;
+  --color-ink-soft: #322c26;
+  --color-on-ink: #f6f1e8;
+  --color-muted: #6f675e;
+  --color-line: #ddd4c6;
+  --color-rust: #c24d2c;
+  --color-rust-deep: #a33e22;
+  --color-on-rust: #fff8f4;
+  --color-sage: #215c45;
+  --color-sage-soft: #e5f2eb;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-rust);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-rust);
+    color: var(--color-on-rust);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
